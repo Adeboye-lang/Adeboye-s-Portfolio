@@ -1,39 +1,76 @@
-import About from "./Components/About";
-import Contact from "./Components/Contact";
-import Experience from "./Components/Experience";
-import Hero from "./Components/Hero";
-import Navbar from "./Components/Navbar";
-import Projects from "./Components/Projects";
-import Technologies from "./Components/Technologies";
-import StarBackground from "./Components/StarBackground";
-import CustomCursor from "./Components/CustomCursor";
-import ScrollProgress from "./Components/ScrollProgress";
-import SectionDivider from "./Components/SectionDivider";
-import Footer from "./Components/Footer";
+import { useCallback, useEffect, useLayoutEffect, useState } from "react";
+import Intro from "./Components/Intro";
+import Editor from "./Components/Editor";
+import Boot from "./Components/Boot";
+import { findBuffer } from "./editor/buffers";
+import { applyTheme, findTheme, loadThemeName, nextTheme, saveThemeName } from "./editor/themes";
+import "./editor.css";
+
+// Routes live in the hash so the site works on static hosting:
+//   #/            → intro
+//   #/README.md   → editor with that buffer open
+function readRoute() {
+  const path = decodeURIComponent(window.location.hash.replace(/^#\/?/, ""));
+  return path ? findBuffer(path) || findBuffer("README.md") : null;
+}
 
 export default function App() {
-  return (
-    <div className="overflow-x-hidden text-neutral-300 antialiased selection:text-cyan-900 bg-neutral-950 cursor-none">
-      <CustomCursor />
-      <ScrollProgress />
-      <StarBackground />
-      <div className="absolute top-0 z-[-2] h-screen w-screen bg-[radial-gradient(#ffffff33_1px,#00091d_1px)] bg-[size:20px_20px] opacity-20 pointer-events-none"></div>
+  const [buffer, setBuffer] = useState(readRoute);
+  const [themeName, setThemeName] = useState(loadThemeName);
+  const [booting, setBooting] = useState(false);
+  const theme = findTheme(themeName);
 
-      <div className="container mx-auto px-8 relative z-10">
-        <Navbar />
-        <Hero />
-        <SectionDivider />
-        <About />
-        <SectionDivider />
-        <Technologies />
-        <SectionDivider />
-        <Experience />
-        <SectionDivider />
-        <Projects />
-        <SectionDivider />
-        <Contact />
-        <Footer />
-      </div>
-    </div>
+  // Layout effect so CSS variables are in place before children paint or read them.
+  useLayoutEffect(() => {
+    applyTheme(theme);
+    saveThemeName(theme.name);
+  }, [theme]);
+
+  useEffect(() => {
+    const onHash = () => setBuffer(readRoute());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  useEffect(() => {
+    if (!buffer) document.title = "Adeboye Bello — Full-Stack Software Engineer";
+  }, [buffer]);
+
+  const open = useCallback((b) => {
+    window.location.hash = `/${b.path}`;
+  }, []);
+
+  const quit = useCallback(() => {
+    window.location.hash = "/";
+  }, []);
+
+  const changeTheme = useCallback(
+    (name) => {
+      const t = name ? findTheme(name) : nextTheme(themeName);
+      setThemeName(t.name);
+      return t;
+    },
+    [themeName]
+  );
+
+  if (booting) {
+    return (
+      <Boot
+        theme={theme}
+        onDone={() => {
+          // Set the buffer directly so the intro doesn't flash before hashchange lands.
+          const readme = findBuffer("README.md");
+          setBuffer(readme);
+          setBooting(false);
+          open(readme);
+        }}
+      />
+    );
+  }
+
+  return buffer ? (
+    <Editor buffer={buffer} theme={theme} onOpen={open} onTheme={changeTheme} onQuit={quit} />
+  ) : (
+    <Intro theme={theme} onEnter={() => setBooting(true)} onTheme={() => changeTheme()} />
   );
 }

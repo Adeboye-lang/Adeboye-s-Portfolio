@@ -3,6 +3,8 @@ import jaanmak from '../assets/Projects/jaanmak.png';
 import soke from '../assets/Projects/soke.png';
 import maisonaiym from '../assets/Projects/maisonaiym1.png';
 import intercessor from '../assets/Projects/intercessor1.png';
+import abujarenthub from '../assets/New Logo.jpeg';
+import ura from '../assets/New UraAsset 3NSLf.png';
 
 
 export const HERO_CONTENT = `I am a full-stack software engineer who builds high-performance, production-grade web and mobile platforms — from luxury e-commerce storefronts and community hubs to distributed systems serving tens of thousands of concurrent users. My core stack spans React, Next.js, TypeScript, Node.js, and PostgreSQL, with deep work in Stripe, AI/LLM integration, authentication, and cloud deployment on Vercel and AWS.
@@ -86,11 +88,49 @@ export const PROJECTS = [
         category: "Frontend",
         status: "Live"
     },
+    {
+        title: 'Abuja Rent Hub — Property Rental Marketplace',
+        image: abujarenthub,
+        description:
+            'A property rental marketplace connecting verified landlords directly with tenants in Abuja, Nigeria. Features property listings with pricing, bed/bath details, and category filtering (apartments, condos, houses, villas), neighbourhood browsing for areas like Maitama, Wuse II, and Asokoro, and tenant search by budget, preferred area, and property type. Landlords can list properties with photos, pricing, and availability, while NIN-based identity verification for both tenants and landlords builds trust. Users can book physical inspections directly with confirmed landlords or agents. Authentication is handled with Better Auth, supporting Google and Microsoft sign-in, and the platform is built on Next.js with SEO optimisation and smooth Framer Motion animations.',
+        technologies: ['Next.js', 'Node.js', 'Tailwind CSS', 'Framer Motion', 'Better Auth', 'Google OAuth', 'Microsoft OAuth', 'SEO'],
+        link: "https://abujarenthub.ng",
+        category: "Full Stack",
+        status: "Live"
+    },
+    {
+        title: 'URA — Secure Nigerian Marketplace',
+        image: ura,
+        description:
+            'A trusted online marketplace for buying and selling across Nigeria, built around verified vendors and escrow-protected payments. Engineered a React + TypeScript frontend with Vite, TanStack Query, Radix UI components, and Framer Motion, alongside a Node.js + Express + TypeScript API backed by MongoDB. Implemented Passport JWT authentication with access/refresh tokens and Google/Microsoft OAuth, real-time chat and notifications via Socket.IO, and file uploads through AWS S3 presigned URLs. Integrated Payluk for escrow payments and Fez for delivery, and built AI-powered image and text search using AWS Bedrock Titan embeddings with MongoDB Atlas vector search. Deployed on AWS (S3 + CloudFront for the frontend, EC2 with pm2 and CloudWatch for the backend) with CI/CD through GitHub Actions.',
+        technologies: ['React', 'TypeScript', 'Vite', 'TanStack Query', 'Tailwind CSS', 'Radix UI', 'Framer Motion', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Passport JWT', 'Google/Microsoft OAuth', 'AWS S3', 'CloudFront', 'AWS EC2', 'AWS Bedrock', 'Vector Search', 'Payluk', 'GitHub Actions'],
+        link: "https://www.ura.com.ng",
+        category: "Full Stack",
+        status: "Live"
+    }
 ];
 
 export const CONTACT = {
     address: 'Abuja, Nigeria',
     phoneNo: '+234 7054255572',
     email: 'Boyebello@gmail.com'
+};
+
+export const SOCIALS = [
+    { name: 'github', url: 'https://github.com/Adeboye-lang' },
+    { name: 'linkedin', url: 'https://www.linkedin.com/in/adeboye-bello-963b47243' },
+    { name: 'x', url: 'https://x.com/adeboyebello?s=21' },
+    { name: 'instagram', url: 'https://www.instagram.com/chief_david_b?igsh=MXQ3ZXYwOXlqMXpoOQ%3D%3D&utm_source=qr' },
+];
+
+export const STACK = {
+    languages: ['TypeScript', 'JavaScript', 'Dart', 'SQL'],
+    frontend: ['React', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'TanStack Query', 'Radix UI', 'Flutter'],
+    backend: ['Node.js', 'Express', 'REST APIs', 'Socket.IO'],
+    data: ['PostgreSQL', 'MongoDB', 'Prisma', 'Mongoose', 'Redis'],
+    auth: ['NextAuth', 'Better Auth', 'Passport JWT', 'Google/Microsoft OAuth'],
+    payments: ['Stripe', 'Payluk'],
+    cloud: ['AWS (S3, CloudFront, EC2, Bedrock)', 'Vercel', 'Docker', 'Kubernetes', 'GitHub Actions'],
+    ai: ['LLM integration', 'AWS Bedrock embeddings', 'Vector search'],
 };
 
