@@ -110,6 +110,9 @@ export const PROJECTS = [
     }
 ];
 
+// Shown as "shipping" across the site (README, intro, status bar).
+export const YEARS_SHIPPING = 4;
+
 export const CONTACT = {
     address: 'Abuja, Nigeria',
     phoneNo: '+234 7054255572',

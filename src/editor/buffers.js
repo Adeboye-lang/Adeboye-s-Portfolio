@@ -1,4 +1,4 @@
-import { HERO_CONTENT, ABOUT_TEXT, EXPERIENCES, PROJECTS, CONTACT, SOCIALS, STACK } from '../constants';
+import { HERO_CONTENT, ABOUT_TEXT, EXPERIENCES, PROJECTS, CONTACT, SOCIALS, STACK, YEARS_SHIPPING } from '../constants';
 
 // One string per paragraph; Buffer hard-wraps them to the pane width at render time.
 function wrap(text) {
@@ -27,13 +27,12 @@ function prettyUrl(url) {
 }
 
 const ALL_TOOLS = new Set(PROJECTS.flatMap((p) => p.technologies.map((t) => t.toLowerCase())));
-const START_YEAR = Math.min(...EXPERIENCES.map((e) => parseInt(e.year, 10)).filter(Boolean));
 
 export const STATS = {
     projects: PROJECTS.length,
     live: PROJECTS.filter((p) => p.link).length,
-    years: new Date().getFullYear() - START_YEAR,
-    since: START_YEAR,
+    years: YEARS_SHIPPING,
+    since: new Date().getFullYear() - YEARS_SHIPPING,
     tools: ALL_TOOLS.size,
 };
 
