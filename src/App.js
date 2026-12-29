@@ -1,76 +1,72 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from "react";
-import Intro from "./Components/Intro";
-import Editor from "./Components/Editor";
-import Boot from "./Components/Boot";
-import { findBuffer } from "./editor/buffers";
-import { applyTheme, findTheme, loadThemeName, nextTheme, saveThemeName } from "./editor/themes";
-import "./editor.css";
+import { MotionConfig } from "framer-motion";
+import FloatingNav from "./Components/portfolio/FloatingNav";
+import Hero from "./Components/portfolio/Hero";
+import About from "./Components/portfolio/About";
+import ExperienceTimeline from "./Components/portfolio/ExperienceTimeline";
+import FlagshipSpotlights from "./Components/portfolio/FlagshipSpotlights";
+import EditorialSpotlights from "./Components/portfolio/EditorialSpotlights";
+import ClientAccordion from "./Components/portfolio/ClientAccordion";
+import AIProjects from "./Components/portfolio/AIProjects";
+import StackImpact from "./Components/portfolio/StackImpact";
+import ContactTakeover from "./Components/portfolio/ContactTakeover";
+import Footer from "./Components/portfolio/Footer";
+import { ACCENTS } from "./constants";
 
-// Routes live in the hash so the site works on static hosting:
-//   #/            → intro
-//   #/README.md   → editor with that buffer open
-function readRoute() {
-  const path = decodeURIComponent(window.location.hash.replace(/^#\/?/, ""));
-  return path ? findBuffer(path) || findBuffer("README.md") : null;
+const ACCENT_STORAGE_KEY = "adeboye-portfolio-accent";
+
+function loadAccentIndex() {
+  try {
+    const saved = window.localStorage.getItem(ACCENT_STORAGE_KEY);
+    if (!saved) return 0;
+    const idx = ACCENTS.findIndex((a) => a.hex.toLowerCase() === saved.toLowerCase());
+    return idx >= 0 ? idx : 0;
+  } catch {
+    return 0;
+  }
 }
 
 export default function App() {
-  const [buffer, setBuffer] = useState(readRoute);
-  const [themeName, setThemeName] = useState(loadThemeName);
-  const [booting, setBooting] = useState(false);
-  const theme = findTheme(themeName);
+  const [accentIndex, setAccentIndex] = useState(loadAccentIndex);
+  const accent = ACCENTS[accentIndex];
 
-  // Layout effect so CSS variables are in place before children paint or read them.
   useLayoutEffect(() => {
-    applyTheme(theme);
-    saveThemeName(theme.name);
-  }, [theme]);
+    document.documentElement.style.setProperty("--color-pop", accent.hex);
+    try {
+      window.localStorage.setItem(ACCENT_STORAGE_KEY, accent.hex);
+    } catch {
+      // ignore storage errors
+    }
+  }, [accent]);
 
   useEffect(() => {
-    const onHash = () => setBuffer(readRoute());
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    document.title = "Adeboye Bello | Software & AI Engineer";
   }, []);
 
-  useEffect(() => {
-    if (!buffer) document.title = "Adeboye Bello — Full-Stack Software Engineer";
-  }, [buffer]);
-
-  const open = useCallback((b) => {
-    window.location.hash = `/${b.path}`;
+  const cycleAccent = useCallback(() => {
+    setAccentIndex((prev) => (prev + 1) % ACCENTS.length);
   }, []);
 
-  const quit = useCallback(() => {
-    window.location.hash = "/";
-  }, []);
-
-  const changeTheme = useCallback(
-    (name) => {
-      const t = name ? findTheme(name) : nextTheme(themeName);
-      setThemeName(t.name);
-      return t;
-    },
-    [themeName]
-  );
-
-  if (booting) {
-    return (
-      <Boot
-        theme={theme}
-        onDone={() => {
-          // Set the buffer directly so the intro doesn't flash before hashchange lands.
-          const readme = findBuffer("README.md");
-          setBuffer(readme);
-          setBooting(false);
-          open(readme);
-        }}
-      />
-    );
-  }
-
-  return buffer ? (
-    <Editor buffer={buffer} theme={theme} onOpen={open} onTheme={changeTheme} onQuit={quit} />
-  ) : (
-    <Intro theme={theme} onEnter={() => setBooting(true)} onTheme={() => changeTheme()} />
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-paper text-ink">
+        <FloatingNav accent={accent} onCycleAccent={cycleAccent} />
+        <main>
+          <Hero />
+          <About />
+          <ExperienceTimeline />
+          <FlagshipSpotlights />
+          <EditorialSpotlights />
+          <ClientAccordion />
+          <AIProjects />
+          <StackImpact />
+          <ContactTakeover />
+        </main>
+        <Footer />
+        <span className="sr-only" aria-live="polite">
+          Accent colour set to {accent.name}
+        </span>
+      </div>
+    </MotionConfig>
   );
 }
