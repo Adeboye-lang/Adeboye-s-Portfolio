@@ -65,10 +65,16 @@ export default function FloatingNav({ accent, onCycleAccent }) {
             className="flex min-h-[44px] items-center gap-2.5 rounded-full pl-2 pr-3 text-[0.9375rem] font-medium tracking-[-0.015em] text-ink transition-colors duration-300 ease-glide hover:bg-mist"
           >
             <span className="relative flex h-5 w-5 shrink-0 items-center justify-center" aria-hidden="true">
-              <span className="h-[15px] w-[15px] rounded-full border-[2.4px] border-ink" />
-              <span
-                className="absolute right-0 top-0 h-[7px] w-[7px] rounded-full bg-pop transition-colors duration-300"
-              />
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M4.5 19.5 L11 4.5 L17.5 19.5 M6.8 14.8 H15.2"
+                  stroke="#0c0d10"
+                  strokeWidth="2.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <circle cx="19.5" cy="5.5" r="3.2" fill="var(--color-pop)" />
+              </svg>
             </span>
             <span className="whitespace-nowrap">Adeboye Bello</span>
           </a>
